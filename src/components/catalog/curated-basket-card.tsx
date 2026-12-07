@@ -1,7 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Snowflake, Sparkles } from "lucide-react";
 import { useBasket } from "@/components/basket/basket-provider";
 import { ItemVisual } from "@/components/catalog/item-visual";
 import { getBase, getItem, type CuratedBasket } from "@/lib/catalog";
@@ -25,26 +26,44 @@ export function CuratedBasketCard({ basket }: { basket: CuratedBasket }) {
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-line/80 bg-white/65 shadow-soft transition duration-300 hover:-translate-y-1 hover:bg-white">
-      <div className="relative p-4 pb-0">
-        <div className="grid grid-cols-3 gap-2">
+      <div className="relative aspect-[4/3] overflow-hidden">
+        <Image
+          src={basket.image}
+          alt={`${basket.name} — a Ugandan gift basket`}
+          fill
+          sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
+          className="object-cover transition duration-500 group-hover:scale-[1.04]"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-deep/65 via-forest-deep/5 to-transparent" />
+
+        <span className="absolute left-4 top-4 rounded-full bg-forest-deep/85 px-2.5 py-1 text-[0.6rem] font-bold uppercase tracking-[0.14em] text-cream backdrop-blur">
+          {basket.occasion}
+        </span>
+        {basket.seasonal && (
+          <span className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-full bg-gold px-2.5 py-1 text-[0.6rem] font-extrabold uppercase tracking-[0.12em] text-forest-deep shadow-lift">
+            <Snowflake className="size-3" />
+            Christmas
+          </span>
+        )}
+
+        <div className="absolute inset-x-4 bottom-3.5 flex items-center gap-1.5">
           {items.slice(0, 3).map((item) => (
             <ItemVisual
               key={item.id}
               emoji={item.emoji}
+              image={item.image}
+              alt={item.name}
               tone={item.tone}
-              className="aspect-square rounded-xl"
-              emojiClassName="text-3xl sm:text-4xl"
+              className="size-9 rounded-full border-2 border-cream/90 shadow-lift"
+              sizes="36px"
             />
           ))}
+          {items.length > 3 && (
+            <span className="rounded-full bg-cream/90 px-2.5 py-1 text-[0.62rem] font-bold text-forest shadow-sm backdrop-blur">
+              +{items.length - 3} more
+            </span>
+          )}
         </div>
-        <span className="absolute left-6 top-6 rounded-full bg-forest-deep/90 px-2.5 py-1 text-[0.6rem] font-bold uppercase tracking-[0.14em] text-cream backdrop-blur">
-          {basket.occasion}
-        </span>
-        {items.length > 3 && (
-          <span className="absolute bottom-2.5 right-6 rounded-full bg-white/90 px-2.5 py-1 text-[0.62rem] font-bold text-forest shadow-sm backdrop-blur">
-            +{items.length - 3} more
-          </span>
-        )}
       </div>
 
       <div className="flex flex-1 flex-col p-5 pt-4">

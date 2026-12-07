@@ -12,11 +12,13 @@ import {
   PackageCheck,
   PenLine,
   ShieldCheck,
+  Snowflake,
   Sparkles,
   Truck,
 } from "lucide-react";
 import { CuratedBasketCard } from "@/components/catalog/curated-basket-card";
 import { ItemVisual } from "@/components/catalog/item-visual";
+import { SeasonalBasketFeature } from "@/components/catalog/seasonal-basket-feature";
 import { CURATED_BASKETS, getBase, getItem } from "@/lib/catalog";
 import { formatUGX } from "@/lib/utils";
 
@@ -94,6 +96,10 @@ const FAQS = [
     a: "The rider will call the number you give us. If nobody can receive the basket, we'll bring it back to the studio and contact you to arrange another drop. A second delivery is charged at the quoted delivery rate.",
   },
   {
+    q: "Can I order for Christmas?",
+    a: "Yes. Our Sanyu Christmas Hamper is available until 18 December, and any basket can go out with a festive handwritten note. Order by 18 December for delivery before Christmas Eve. For larger Christmas orders, WhatsApp us and we'll plan the drops with you.",
+  },
+  {
     q: "Do you do corporate or bulk gifting?",
     a: "Yes — for teams, clients and end-of-year thank-yous. Email hello@sanyu.gifts with quantities and dates and we'll put together something lovely.",
   },
@@ -117,8 +123,8 @@ export default function HomePage() {
         <div className="container-page grid items-center gap-14 py-14 lg:grid-cols-[1.04fr_0.96fr] lg:gap-16 lg:py-24">
           <div className="relative z-10 animate-fade-up">
             <span className="eyebrow">
-              <Sparkles className="size-3.5" />
-              Gift baskets, made in Kampala
+              <Snowflake className="size-3.5" />
+              Christmas gifting, made in Kampala
             </span>
             <h1 className="display mt-5 text-[2.9rem] sm:text-6xl lg:text-[4.4rem]">
               Send a little{" "}
@@ -156,7 +162,12 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-[0.78rem] font-semibold text-forest/60">
+            <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3.5 py-1.5 text-[0.7rem] font-bold text-[#8b651c]">
+              <Snowflake className="size-3.5" />
+              Christmas orders close 18 December
+            </p>
+
+            <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3 text-[0.78rem] font-semibold text-forest/60">
               <span className="flex items-center gap-2">
                 <span className="grid size-5 place-items-center rounded-full bg-sage text-forest">
                   <Check className="size-3" strokeWidth={3} />
@@ -206,9 +217,13 @@ export default function HomePage() {
                     >
                       <ItemVisual
                         emoji={item.emoji}
+                        image={item.image}
+                        alt={item.name}
                         tone={item.tone}
                         className="aspect-[1.18/1] rounded-2xl border border-white/40"
                         emojiClassName="text-5xl sm:text-6xl"
+                        sizes="(max-width: 1024px) 40vw, 220px"
+                        loading={index === 0 ? "eager" : undefined}
                       />
                       <div className="mt-2 flex items-center justify-between gap-2 px-0.5">
                         <span className="truncate text-[0.7rem] font-bold text-forest/70">
@@ -246,8 +261,9 @@ export default function HomePage() {
               <p className="text-[0.56rem] font-bold uppercase tracking-[0.16em] text-clay">
                 Included
               </p>
-              <p className="font-display text-sm font-semibold text-forest-deep">
-                Handwritten note ✍️
+              <p className="flex items-center gap-1.5 font-display text-sm font-semibold text-forest-deep">
+                <PenLine className="size-3.5 text-clay" />
+                Handwritten note
               </p>
             </div>
           </div>
@@ -285,18 +301,26 @@ export default function HomePage() {
               note.
             </p>
           </div>
-          <Link href="/build" className="btn-secondary shrink-0">
-            Start from scratch
-            <ArrowRight className="size-4" />
-          </Link>
+          <div className="flex flex-wrap gap-2 sm:shrink-0">
+            <Link href="#christmas" className="btn-secondary">
+              <Snowflake className="size-4" />
+              Christmas hamper
+            </Link>
+            <Link href="/build" className="btn-secondary">
+              Start from scratch
+              <ArrowRight className="size-4" />
+            </Link>
+          </div>
         </div>
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-          {CURATED_BASKETS.map((basket) => (
+          {CURATED_BASKETS.filter((basket) => !basket.seasonal).map((basket) => (
             <CuratedBasketCard key={basket.id} basket={basket} />
           ))}
         </div>
       </section>
+
+      <SeasonalBasketFeature />
 
       <section className="container-page">
         <div className="relative overflow-hidden rounded-[2.5rem] bg-forest px-6 py-12 text-cream shadow-soft sm:px-10 sm:py-16 lg:px-16">
@@ -355,21 +379,18 @@ export default function HomePage() {
                 </div>
 
                 <div className="mt-5 space-y-2.5">
-                  {[
-                    { emoji: "☕", name: "Rwenzori Coffee", price: 32000, tone: "clay" as const },
-                    { emoji: "🍯", name: "Bujo Wildflower Honey", price: 25000, tone: "gold" as const },
-                    { emoji: "🕯️", name: "Kampala Nights Candle", price: 30000, tone: "plum" as const },
-                    { emoji: "💌", name: "Handwritten Card", price: 8000, tone: "rose" as const },
-                  ].map((item) => (
+                  {heroItems.map((item) => (
                     <div
-                      key={item.name}
+                      key={item.id}
                       className="flex items-center gap-3 rounded-xl border border-line/80 bg-white/70 p-2 pr-3"
                     >
                       <ItemVisual
                         emoji={item.emoji}
+                        image={item.image}
                         tone={item.tone}
                         className="size-10 rounded-lg"
                         emojiClassName="text-xl"
+                        sizes="40px"
                       />
                       <span className="flex-1 text-[0.78rem] font-semibold text-forest/80">
                         {item.name}
@@ -575,6 +596,7 @@ export default function HomePage() {
             <div key={copy} className="flex items-center gap-8" aria-hidden={copy === 1}>
               {[
                 "Birthdays",
+                "Christmas",
                 "Thank-yous",
                 "New homes",
                 "Baby showers",

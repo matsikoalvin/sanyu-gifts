@@ -1,18 +1,27 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
   Bike,
+  Candy,
   Check,
   ChevronDown,
+  Coffee,
+  Flower2,
+  House,
+  Mail,
   Minus,
   Plus,
   Search,
+  ShoppingBasket,
+  Snowflake,
   Sparkles,
   X,
+  type LucideIcon,
 } from "lucide-react";
 import { useBasket } from "@/components/basket/basket-provider";
 import { BasketSummary } from "@/components/builder/basket-summary";
@@ -29,6 +38,15 @@ import {
 import { formatUGX } from "@/lib/utils";
 
 type Filter = "all" | CategoryId;
+
+const CATEGORY_ICONS: Record<CategoryId, LucideIcon> = {
+  coffee: Coffee,
+  sweets: Candy,
+  beauty: Flower2,
+  home: House,
+  pantry: ShoppingBasket,
+  keepsakes: Mail,
+};
 
 export function BasketBuilder() {
   const {
@@ -171,45 +189,49 @@ export function BasketBuilder() {
                 return (
                   <article
                     key={option.id}
-                    className="group relative overflow-hidden rounded-[1.6rem] border border-line/80 bg-white/65 p-5 shadow-soft transition duration-300 hover:-translate-y-1 hover:bg-white"
+                    className="group relative flex h-full flex-col overflow-hidden rounded-[1.6rem] border border-line/80 bg-white/65 shadow-soft transition duration-300 hover:-translate-y-1 hover:bg-white"
                   >
-                    <div className="flex items-start justify-between gap-3">
-                      <ItemVisual
-                        emoji={option.emoji}
-                        tone={option.tone}
-                        className="size-20 rounded-2xl"
-                        emojiClassName="text-4xl"
+                    <div className="relative aspect-[4/3] overflow-hidden">
+                      <Image
+                        src={option.image}
+                        alt={`${option.name} — handwoven kiondo basket`}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 33vw"
+                        className="object-cover transition duration-500 group-hover:scale-[1.04]"
                       />
-                      <span className="rounded-full bg-forest/6 px-3 py-1.5 text-[0.64rem] font-bold uppercase tracking-[0.1em] text-forest/60">
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-deep/55 via-forest-deep/5 to-transparent" />
+                      <span className="absolute right-4 top-4 rounded-full bg-cream/90 px-3 py-1.5 text-[0.64rem] font-bold uppercase tracking-[0.1em] text-forest/60 shadow-sm backdrop-blur">
                         {option.capacity} pts
                       </span>
-                    </div>
-                    <p className="mt-4 text-[0.62rem] font-bold uppercase tracking-[0.14em] text-clay">
-                      {option.bestFor}
-                    </p>
-                    <h3 className="mt-1 font-display text-2xl font-semibold text-forest-deep">
-                      {option.name}
-                    </h3>
-                    <p className="mt-2 min-h-10 text-sm leading-relaxed text-muted">
-                      {option.description}
-                    </p>
-                    <div className="mt-4 flex items-center justify-between border-t border-line/70 pt-4">
-                      <span className="font-display text-xl font-semibold text-forest-deep tabular-nums">
-                        {formatUGX(option.price)}
+                      <span className="absolute bottom-4 left-4 text-[0.62rem] font-bold uppercase tracking-[0.14em] text-cream/90">
+                        {option.bestFor}
                       </span>
-                      <button
-                        type="button"
-                        onClick={() => handleChooseBase(option)}
-                        disabled={tooSmall}
-                        className={
-                          tooSmall
-                            ? "rounded-full border border-line px-4 py-2.5 text-xs font-bold text-forest/30"
-                            : "btn-primary !px-4 !py-2.5 !text-xs"
-                        }
-                      >
-                        {tooSmall ? "Too small for current treats" : "Choose this basket"}
-                        {!tooSmall && <ArrowRight className="size-3.5" />}
-                      </button>
+                    </div>
+                    <div className="flex flex-1 flex-col p-5">
+                      <h3 className="font-display text-2xl font-semibold text-forest-deep">
+                        {option.name}
+                      </h3>
+                      <p className="mt-2 min-h-10 text-sm leading-relaxed text-muted">
+                        {option.description}
+                      </p>
+                      <div className="mt-auto flex items-center justify-between border-t border-line/70 pt-4">
+                        <span className="font-display text-xl font-semibold text-forest-deep tabular-nums">
+                          {formatUGX(option.price)}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleChooseBase(option)}
+                          disabled={tooSmall}
+                          className={
+                            tooSmall
+                              ? "rounded-full border border-line px-4 py-2.5 text-xs font-bold text-forest/30"
+                              : "btn-primary !px-4 !py-2.5 !text-xs"
+                          }
+                        >
+                          {tooSmall ? "Too small for current treats" : "Choose this basket"}
+                          {!tooSmall && <ArrowRight className="size-3.5" />}
+                        </button>
+                      </div>
                     </div>
                   </article>
                 );
@@ -227,16 +249,31 @@ export function BasketBuilder() {
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {CURATED_BASKETS.slice(0, 3).map((basket) => (
-                    <button
-                      key={basket.id}
-                      type="button"
-                      onClick={() => applyCurated(basket)}
-                      className="rounded-full border border-forest/15 bg-white/70 px-3.5 py-2 text-xs font-bold text-forest transition hover:border-forest/40 hover:bg-white"
-                    >
-                      {basket.name}
-                    </button>
-                  ))}
+                  {CURATED_BASKETS.filter((basket) => !basket.seasonal)
+                    .slice(0, 3)
+                    .map((basket) => (
+                      <button
+                        key={basket.id}
+                        type="button"
+                        onClick={() => applyCurated(basket)}
+                        className="rounded-full border border-forest/15 bg-white/70 px-3.5 py-2 text-xs font-bold text-forest transition hover:border-forest/40 hover:bg-white"
+                      >
+                        {basket.name}
+                      </button>
+                    ))}
+                  {CURATED_BASKETS.filter((basket) => basket.seasonal).map(
+                    (basket) => (
+                      <button
+                        key={basket.id}
+                        type="button"
+                        onClick={() => applyCurated(basket)}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-gold/15 px-3.5 py-2 text-xs font-bold text-[#8b651c] transition hover:border-gold hover:bg-gold/25"
+                      >
+                        <Snowflake className="size-3.5" />
+                        {basket.name}
+                      </button>
+                    )
+                  )}
                 </div>
               </div>
             </div>
@@ -248,9 +285,12 @@ export function BasketBuilder() {
                 <div className="flex items-center gap-3">
                   <ItemVisual
                     emoji={base.emoji}
+                    image={base.image}
+                    alt={base.name}
                     tone={base.tone}
                     className="size-12 rounded-xl"
                     emojiClassName="text-2xl"
+                    sizes="48px"
                   />
                   <div>
                     <p className="text-[0.6rem] font-bold uppercase tracking-[0.14em] text-forest/40">
@@ -309,9 +349,15 @@ export function BasketBuilder() {
                         }`}
                       >
                         <div className="flex items-center justify-between">
-                          <span className="text-2xl" aria-hidden="true">
-                            {option.emoji}
-                          </span>
+                          <ItemVisual
+                            emoji={option.emoji}
+                            image={option.image}
+                            alt={option.name}
+                            tone={option.tone}
+                            className="size-10 rounded-lg"
+                            emojiClassName="text-xl"
+                            sizes="40px"
+                          />
                           {selected && <Check className="size-4 text-forest" />}
                         </div>
                         <p className="mt-2 text-xs font-bold text-forest-deep">
@@ -372,29 +418,30 @@ export function BasketBuilder() {
                 >
                   All treats
                 </button>
-                {CATEGORIES.map((category) => (
-                  <button
-                    key={category.id}
-                    type="button"
-                    onClick={() => setFilter(category.id)}
-                    className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold transition ${
-                      filter === category.id
-                        ? "bg-forest text-cream"
-                        : "border border-line bg-white/60 text-forest/65 hover:border-forest/30"
-                    }`}
-                  >
-                    <span className="mr-1.5" aria-hidden="true">
-                      {category.emoji}
-                    </span>
-                    {category.name}
-                  </button>
-                ))}
+                {CATEGORIES.map((category) => {
+                  const Icon = CATEGORY_ICONS[category.id];
+                  return (
+                    <button
+                      key={category.id}
+                      type="button"
+                      onClick={() => setFilter(category.id)}
+                      className={`flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition ${
+                        filter === category.id
+                          ? "bg-forest text-cream"
+                          : "border border-line bg-white/60 text-forest/65 hover:border-forest/30"
+                      }`}
+                    >
+                      <Icon className="size-3.5" strokeWidth={1.8} />
+                      {category.name}
+                    </button>
+                  );
+                })}
               </div>
 
               {visibleItems.length === 0 ? (
                 <div className="mt-8 rounded-2xl border border-dashed border-line bg-white/50 px-6 py-16 text-center">
-                  <span className="text-4xl" role="img" aria-hidden="true">
-                    🔍
+                  <span className="mx-auto grid size-12 place-items-center rounded-full bg-forest/5 text-forest/40">
+                    <Search className="size-5" />
                   </span>
                   <p className="mt-3 font-display text-xl font-semibold text-forest-deep">
                     Nothing hiding here
@@ -432,9 +479,12 @@ export function BasketBuilder() {
                       >
                         <ItemVisual
                           emoji={item.emoji}
+                          image={item.image}
+                          alt={item.name}
                           tone={item.tone}
                           className="size-[5.4rem] shrink-0 rounded-xl"
                           emojiClassName="text-3xl"
+                          sizes="88px"
                         />
                         <div className="flex min-w-0 flex-1 flex-col">
                           <div className="flex items-start justify-between gap-2">

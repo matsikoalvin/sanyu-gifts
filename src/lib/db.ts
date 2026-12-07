@@ -35,6 +35,7 @@ function migrate(db: Database.Database) {
       category TEXT NOT NULL,
       points INTEGER NOT NULL,
       emoji TEXT NOT NULL,
+      image TEXT NOT NULL DEFAULT '',
       tone TEXT NOT NULL,
       badge TEXT,
       origin TEXT NOT NULL,
@@ -48,6 +49,7 @@ function migrate(db: Database.Database) {
       price INTEGER NOT NULL,
       capacity INTEGER NOT NULL,
       emoji TEXT NOT NULL,
+      image TEXT NOT NULL DEFAULT '',
       tone TEXT NOT NULL,
       best_for TEXT NOT NULL,
       active INTEGER NOT NULL DEFAULT 1
@@ -119,7 +121,8 @@ function migrate(db: Database.Database) {
       price INTEGER NOT NULL,
       qty INTEGER NOT NULL,
       points INTEGER NOT NULL,
-      emoji TEXT NOT NULL
+      emoji TEXT NOT NULL,
+      image TEXT NOT NULL DEFAULT ''
     );
 
     CREATE TABLE IF NOT EXISTS order_events (
@@ -149,12 +152,31 @@ function migrate(db: Database.Database) {
     CREATE INDEX IF NOT EXISTS idx_order_events_order ON order_events(order_id);
     CREATE INDEX IF NOT EXISTS idx_quotes_expiry ON quotes(expires_at);
   `);
+
+  // Databases created before the photo catalog keep their old shape.
+  ensureColumn(db, "items", "image", "TEXT NOT NULL DEFAULT ''");
+  ensureColumn(db, "baskets", "image", "TEXT NOT NULL DEFAULT ''");
+  ensureColumn(db, "order_items", "image", "TEXT NOT NULL DEFAULT ''");
+}
+
+function ensureColumn(
+  db: Database.Database,
+  table: "items" | "baskets" | "order_items",
+  column: string,
+  definition: string,
+) {
+  const columns = db.prepare(`PRAGMA table_info(${table})`).all() as {
+    name: string;
+  }[];
+  if (!columns.some((entry) => entry.name === column)) {
+    db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`);
+  }
 }
 
 function seedCatalog(db: Database.Database) {
   const upsertItem = db.prepare(`
-    INSERT INTO items (id, name, description, price, category, points, emoji, tone, badge, origin, active)
-    VALUES (@id, @name, @description, @price, @category, @points, @emoji, @tone, @badge, @origin, 1)
+    INSERT INTO items (id, name, description, price, category, points, emoji, image, tone, badge, origin, active)
+    VALUES (@id, @name, @description, @price, @category, @points, @emoji, @image, @tone, @badge, @origin, 1)
     ON CONFLICT(id) DO UPDATE SET
       name = excluded.name,
       description = excluded.description,
@@ -162,6 +184,7 @@ function seedCatalog(db: Database.Database) {
       category = excluded.category,
       points = excluded.points,
       emoji = excluded.emoji,
+      image = excluded.image,
       tone = excluded.tone,
       badge = excluded.badge,
       origin = excluded.origin,
@@ -169,14 +192,15 @@ function seedCatalog(db: Database.Database) {
   `);
 
   const upsertBasket = db.prepare(`
-    INSERT INTO baskets (id, name, description, price, capacity, emoji, tone, best_for, active)
-    VALUES (@id, @name, @description, @price, @capacity, @emoji, @tone, @bestFor, 1)
+    INSERT INTO baskets (id, name, description, price, capacity, emoji, image, tone, best_for, active)
+    VALUES (@id, @name, @description, @price, @capacity, @emoji, @image, @tone, @bestFor, 1)
     ON CONFLICT(id) DO UPDATE SET
       name = excluded.name,
       description = excluded.description,
       price = excluded.price,
       capacity = excluded.capacity,
       emoji = excluded.emoji,
+      image = excluded.image,
       tone = excluded.tone,
       best_for = excluded.best_for,
       active = 1
@@ -208,6 +232,7 @@ export type ItemRow = {
   category: string;
   points: number;
   emoji: string;
+  image: string;
   tone: string;
   badge: string | null;
   origin: string;
@@ -221,6 +246,7 @@ export type BasketRow = {
   price: number;
   capacity: number;
   emoji: string;
+  image: string;
   tone: string;
   best_for: string;
   active: number;
@@ -293,6 +319,7 @@ export type OrderItemRow = {
   qty: number;
   points: number;
   emoji: string;
+  image: string;
 };
 
 export type OrderEventRow = {

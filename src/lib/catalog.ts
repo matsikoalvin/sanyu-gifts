@@ -16,6 +16,7 @@ export type CatalogItem = {
   category: CategoryId;
   points: number;
   emoji: string;
+  image: string;
   tone: ItemTone;
   badge?: string;
   origin: string;
@@ -28,6 +29,7 @@ export type BasketBase = {
   price: number;
   capacity: number;
   emoji: string;
+  image: string;
   tone: ItemTone;
   bestFor: string;
 };
@@ -41,48 +43,43 @@ export type CuratedBasket = {
   itemIds: string[];
   occasion: string;
   accent: ItemTone;
+  image: string;
+  seasonal?: boolean;
 };
 
 export const CATEGORIES: {
   id: CategoryId;
   name: string;
-  emoji: string;
   blurb: string;
 }[] = [
   {
     id: "coffee",
     name: "Coffee & Tea",
-    emoji: "☕",
     blurb: "Brewed, steeped and grown here",
   },
   {
     id: "sweets",
     name: "Sweet Treats",
-    emoji: "🍫",
     blurb: "Little luxuries for the sweet-toothed",
   },
   {
     id: "beauty",
     name: "Beauty & Care",
-    emoji: "🧴",
     blurb: "Slow-made rituals for everyday care",
   },
   {
     id: "home",
     name: "Home & Living",
-    emoji: "🕯️",
     blurb: "Warm touches for their favourite room",
   },
   {
     id: "pantry",
     name: "Local Pantry",
-    emoji: "🍯",
     blurb: "The good stuff from Uganda's harvest",
   },
   {
     id: "keepsakes",
     name: "Cards & Keepsakes",
-    emoji: "💌",
     blurb: "The finishing touches that say it all",
   },
 ];
@@ -96,6 +93,7 @@ export const ITEMS: CatalogItem[] = [
     category: "coffee",
     points: 30,
     emoji: "☕",
+    image: "/images/items/rwenzori-coffee.jpg",
     tone: "clay",
     badge: "Bestseller",
     origin: "Kasese",
@@ -108,6 +106,7 @@ export const ITEMS: CatalogItem[] = [
     category: "coffee",
     points: 15,
     emoji: "🍃",
+    image: "/images/items/african-queen-tea.jpg",
     tone: "sage",
     origin: "Fort Portal",
   },
@@ -119,6 +118,7 @@ export const ITEMS: CatalogItem[] = [
     category: "pantry",
     points: 20,
     emoji: "🍯",
+    image: "/images/items/bujo-honey.jpg",
     tone: "gold",
     badge: "Local favourite",
     origin: "Nakasongola",
@@ -131,6 +131,7 @@ export const ITEMS: CatalogItem[] = [
     category: "beauty",
     points: 20,
     emoji: "🧴",
+    image: "/images/items/nilotica-shea.jpg",
     tone: "clay",
     origin: "Northern Uganda",
   },
@@ -142,6 +143,7 @@ export const ITEMS: CatalogItem[] = [
     category: "home",
     points: 20,
     emoji: "🕯️",
+    image: "/images/items/kampala-candle.jpg",
     tone: "plum",
     origin: "Kampala",
   },
@@ -153,6 +155,7 @@ export const ITEMS: CatalogItem[] = [
     category: "home",
     points: 25,
     emoji: "🧵",
+    image: "/images/items/kikoy-towel.jpg",
     tone: "sky",
     origin: "Jinja",
   },
@@ -164,6 +167,7 @@ export const ITEMS: CatalogItem[] = [
     category: "sweets",
     points: 20,
     emoji: "🍫",
+    image: "/images/items/chocolate-set.jpg",
     tone: "clay",
     origin: "Bundibugyo",
   },
@@ -175,6 +179,7 @@ export const ITEMS: CatalogItem[] = [
     category: "pantry",
     points: 10,
     emoji: "🍌",
+    image: "/images/items/matooke-chips.jpg",
     tone: "gold",
     origin: "Mbarara",
   },
@@ -186,6 +191,7 @@ export const ITEMS: CatalogItem[] = [
     category: "pantry",
     points: 20,
     emoji: "🥜",
+    image: "/images/items/groundnut-paste.jpg",
     tone: "gold",
     origin: "Lira",
   },
@@ -197,17 +203,19 @@ export const ITEMS: CatalogItem[] = [
     category: "home",
     points: 35,
     emoji: "🍵",
+    image: "/images/items/mukisa-mug.jpg",
     tone: "sky",
     origin: "Entebbe",
   },
   {
     id: "beaded-bowl",
-    name: "Beaded Catch-All Bowl",
-    description: "A small hand-beaded bowl for keys, rings and other precious things.",
+    name: "Woven Catch-All Bowl",
+    description: "A small handwoven bowl for keys, rings and other precious things.",
     price: 45000,
     category: "keepsakes",
     points: 35,
-    emoji: "🪷",
+    emoji: "🧺",
+    image: "/images/items/beaded-bowl.jpg",
     tone: "rose",
     badge: "Handmade",
     origin: "Kampala",
@@ -220,6 +228,7 @@ export const ITEMS: CatalogItem[] = [
     category: "keepsakes",
     points: 5,
     emoji: "💌",
+    image: "/images/items/greeting-card.jpg",
     tone: "rose",
     origin: "Kampala",
   },
@@ -231,6 +240,7 @@ export const ITEMS: CatalogItem[] = [
     category: "keepsakes",
     points: 40,
     emoji: "💐",
+    image: "/images/items/flowers-posy.jpg",
     tone: "rose",
     origin: "Kampala",
   },
@@ -244,6 +254,7 @@ export const BASKET_BASES: BasketBase[] = [
     price: 25000,
     capacity: 90,
     emoji: "🧺",
+    image: "/images/baskets/kiondo-picnic.jpg",
     tone: "gold",
     bestFor: "A sweet thank you",
   },
@@ -254,6 +265,7 @@ export const BASKET_BASES: BasketBase[] = [
     price: 35000,
     capacity: 150,
     emoji: "🧺",
+    image: "/images/baskets/kiondo-classic.jpg",
     tone: "clay",
     bestFor: "Birthdays & hellos",
   },
@@ -264,6 +276,7 @@ export const BASKET_BASES: BasketBase[] = [
     price: 50000,
     capacity: 230,
     emoji: "🧺",
+    image: "/images/baskets/kiondo-grand.jpg",
     tone: "sage",
     bestFor: "New homes & big news",
   },
@@ -287,6 +300,7 @@ export const CURATED_BASKETS: CuratedBasket[] = [
     ],
     occasion: "Thank you",
     accent: "clay",
+    image: "/images/baskets/kampala-classic.jpg",
   },
   {
     id: "hello-lovely",
@@ -304,6 +318,7 @@ export const CURATED_BASKETS: CuratedBasket[] = [
     ],
     occasion: "Birthday",
     accent: "rose",
+    image: "/images/baskets/hello-lovely.jpg",
   },
   {
     id: "thank-you-ssebo",
@@ -324,6 +339,7 @@ export const CURATED_BASKETS: CuratedBasket[] = [
     ],
     occasion: "Thank you",
     accent: "gold",
+    image: "/images/baskets/thank-you-ssebo.jpg",
   },
   {
     id: "new-home",
@@ -342,6 +358,29 @@ export const CURATED_BASKETS: CuratedBasket[] = [
     ],
     occasion: "New home",
     accent: "sage",
+    image: "/images/baskets/new-home.jpg",
+  },
+  {
+    id: "christmas-hamper",
+    name: "The Sanyu Christmas Hamper",
+    tagline: "A very Kampala Christmas",
+    description:
+      "Rwenzori coffee, wildflower honey, single-origin chocolate, a hand-poured candle, groundnut paste and matooke chips — packed in our grand kiondo with a handwritten card and gold ribbon.",
+    baseId: "kiondo-grand",
+    itemIds: [
+      "rwenzori-coffee",
+      "african-queen-tea",
+      "bujo-honey",
+      "chocolate-set",
+      "kampala-candle",
+      "groundnut-paste",
+      "matooke-chips",
+      "greeting-card",
+    ],
+    occasion: "Christmas",
+    accent: "gold",
+    image: "/images/baskets/christmas-hamper.jpg",
+    seasonal: true,
   },
 ];
 

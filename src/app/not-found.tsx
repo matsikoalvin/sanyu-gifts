@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ShoppingBasket } from "lucide-react";
 
 export default function NotFound() {
   return (
     <div className="container-page py-20 sm:py-28">
       <div className="mx-auto max-w-xl rounded-[2rem] border border-line bg-white/65 p-8 text-center shadow-soft sm:p-12">
-        <span className="text-5xl" role="img" aria-hidden="true">
-          🧺
+        <span className="mx-auto grid size-16 place-items-center rounded-full bg-parchment text-forest">
+          <ShoppingBasket className="size-8" aria-hidden="true" />
         </span>
         <p className="mt-5 text-[0.68rem] font-bold uppercase tracking-[0.2em] text-clay">
           404 · Nothing here

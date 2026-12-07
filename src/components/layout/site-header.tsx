@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowRight, Menu, ShoppingBasket, X } from "lucide-react";
+import { ArrowRight, Menu, ShoppingBasket, Snowflake, X } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { useBasket } from "@/components/basket/basket-provider";
 import { cn, formatUGX } from "@/lib/utils";
@@ -10,6 +10,7 @@ import { cn, formatUGX } from "@/lib/utils";
 const NAV = [
   { href: "/build", label: "Build a basket" },
   { href: "/#ready-made", label: "Ready-made" },
+  { href: "/#christmas", label: "Christmas" },
   { href: "/#how-it-works", label: "How it works" },
   { href: "/#delivery", label: "Delivery" },
 ];
@@ -37,9 +38,9 @@ export function SiteHeader() {
             </span>
             Same-day delivery in Kampala
           </p>
-          <p className="hidden items-center gap-2 sm:flex text-cream/70">
-            Baskets handed to a SafeBoda rider
-            <span className="text-gold">✦</span>
+          <p className="hidden items-center gap-2 text-cream/70 sm:flex">
+            <Snowflake className="size-3.5 text-gold" />
+            Christmas orders close 18 December
           </p>
         </div>
       </div>

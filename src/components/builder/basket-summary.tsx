@@ -1,7 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Minus, Plus, Sparkles, Trash2, Truck } from "lucide-react";
+import {
+  ArrowRight,
+  Gift,
+  Minus,
+  Plus,
+  ShoppingBasket,
+  Sparkles,
+  Trash2,
+  Truck,
+} from "lucide-react";
 import { useBasket } from "@/components/basket/basket-provider";
 import { ItemVisual } from "@/components/catalog/item-visual";
 import { WRAP_FEE } from "@/lib/catalog";
@@ -77,8 +86,8 @@ export function BasketSummary({ compact = false }: { compact?: boolean }) {
       <div className="px-5 py-4">
         {lines.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-line bg-cream/60 px-4 py-8 text-center">
-            <span className="text-3xl" role="img" aria-hidden="true">
-              🧺
+            <span className="mx-auto grid size-12 place-items-center rounded-full bg-forest/5 text-forest/40">
+              <ShoppingBasket className="size-5" strokeWidth={1.7} />
             </span>
             <p className="mt-3 text-sm font-semibold text-forest/70">
               Your basket is waiting to be filled
@@ -93,9 +102,12 @@ export function BasketSummary({ compact = false }: { compact?: boolean }) {
               <li key={item.id} className="flex items-center gap-2.5">
                 <ItemVisual
                   emoji={item.emoji}
+                  image={item.image}
+                  alt={item.name}
                   tone={item.tone}
                   className="size-11 shrink-0 rounded-lg"
                   emojiClassName="text-xl"
+                  sizes="44px"
                 />
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[0.78rem] font-bold text-forest-deep">
@@ -165,8 +177,8 @@ export function BasketSummary({ compact = false }: { compact?: boolean }) {
       <div className="p-5">
         <label className="flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-line bg-white/60 px-4 py-3">
           <span className="flex items-center gap-3">
-            <span className="grid size-8 place-items-center rounded-full bg-rose-soft text-base">
-              🎀
+            <span className="grid size-8 place-items-center rounded-full bg-rose-soft text-forest/70">
+              <Gift className="size-4" strokeWidth={1.8} />
             </span>
             <span>
               <span className="block text-[0.8rem] font-bold text-forest-deep">

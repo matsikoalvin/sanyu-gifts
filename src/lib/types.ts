@@ -24,6 +24,7 @@ export type OrderItemLine = {
   qty: number;
   points: number;
   emoji: string;
+  image: string;
 };
 
 export type OrderEvent = {

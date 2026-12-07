@@ -24,9 +24,10 @@ export const metadata: Metadata = {
     template: "%s · Sanyu",
   },
   description:
-    "Build a gift basket filled with Uganda's best coffee, honey, candles and handmade things. We wrap it, write your note, and a SafeBoda rider brings it to their door.",
+    "Build a gift basket filled with Uganda's best coffee, honey, candles and handmade things. We wrap it, write your note, and a SafeBoda rider brings it to their door — including our seasonal Christmas hamper.",
   keywords: [
     "gift baskets Kampala",
+    "Christmas gift baskets Uganda",
     "Uganda gift delivery",
     "corporate gifting Uganda",
     "SafeBoda delivery",
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Sanyu — Ugandan gift baskets, delivered",
     description:
-      "Thoughtful gift baskets made in Uganda, delivered across Kampala by SafeBoda.",
+      "Thoughtful gift baskets made in Uganda, delivered across Kampala by SafeBoda. Christmas orders close 18 December.",
     type: "website",
   },
 };

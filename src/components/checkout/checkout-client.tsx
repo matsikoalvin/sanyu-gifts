@@ -17,6 +17,7 @@ import {
   Phone,
   Receipt,
   ShieldCheck,
+  ShoppingBasket,
   Sparkles,
   User,
   Wallet,
@@ -208,8 +209,8 @@ export function CheckoutClient() {
     return (
       <div className="container-page py-16 sm:py-24">
         <div className="mx-auto max-w-lg rounded-[2rem] border border-line bg-white/65 p-8 text-center shadow-soft sm:p-12">
-          <span className="text-5xl" role="img" aria-hidden="true">
-            🧺
+          <span className="mx-auto grid size-16 place-items-center rounded-full bg-parchment text-forest">
+            <ShoppingBasket className="size-8" aria-hidden="true" />
           </span>
           <h1 className="display mt-5 text-3xl">Your basket is still empty.</h1>
           <p className="mt-3 text-sm leading-relaxed text-muted">
@@ -677,9 +678,12 @@ export function CheckoutClient() {
                 <li key={item.id} className="flex items-center gap-2.5">
                   <ItemVisual
                     emoji={item.emoji}
+                    image={item.image}
+                    alt={item.name}
                     tone={item.tone}
                     className="size-10 shrink-0 rounded-lg"
                     emojiClassName="text-lg"
+                    sizes="40px"
                   />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[0.76rem] font-bold text-forest-deep">

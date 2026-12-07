@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { ItemTone } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 
@@ -21,14 +22,24 @@ export const TONE_TEXT: Record<ItemTone, string> = {
 
 export function ItemVisual({
   emoji,
+  image,
+  alt = "",
   tone,
   className,
   emojiClassName,
+  imageClassName,
+  sizes = "(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 260px",
+  loading,
 }: {
   emoji: string;
+  image?: string;
+  alt?: string;
   tone: ItemTone;
   className?: string;
   emojiClassName?: string;
+  imageClassName?: string;
+  sizes?: string;
+  loading?: "lazy" | "eager";
 }) {
   return (
     <div
@@ -38,15 +49,37 @@ export function ItemVisual({
         className,
       )}
     >
-      <div className="absolute -right-5 -top-6 size-20 rounded-full bg-white/35 blur-xl" />
-      <div className="absolute -bottom-8 -left-5 size-24 rounded-full bg-white/20 blur-lg" />
-      <span
-        className={cn("relative drop-shadow-[0_10px_16px_rgba(13,42,35,0.18)]", emojiClassName)}
-        role="img"
-        aria-hidden="true"
-      >
-        {emoji}
-      </span>
+      {image ? (
+        <>
+          <Image
+            src={image}
+            alt={alt}
+            fill
+            sizes={sizes}
+            loading={loading}
+            className={cn(
+              "object-cover transition duration-500 group-hover:scale-[1.04]",
+              imageClassName,
+            )}
+          />
+          <div className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-forest/10" />
+        </>
+      ) : (
+        <>
+          <div className="absolute -right-5 -top-6 size-20 rounded-full bg-white/35 blur-xl" />
+          <div className="absolute -bottom-8 -left-5 size-24 rounded-full bg-white/20 blur-lg" />
+          <span
+            className={cn(
+              "relative drop-shadow-[0_10px_16px_rgba(13,42,35,0.18)]",
+              emojiClassName,
+            )}
+            role="img"
+            aria-hidden="true"
+          >
+            {emoji}
+          </span>
+        </>
+      )}
     </div>
   );
 }

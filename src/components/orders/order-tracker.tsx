@@ -495,9 +495,12 @@ export function OrderTracker({
                 <li key={item.id} className="flex items-center gap-3">
                   <ItemVisual
                     emoji={item.emoji}
+                    image={item.image}
+                    alt={item.name}
                     tone="gold"
                     className="size-11 shrink-0 rounded-lg"
                     emojiClassName="text-xl"
+                    sizes="44px"
                   />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-bold text-forest-deep">

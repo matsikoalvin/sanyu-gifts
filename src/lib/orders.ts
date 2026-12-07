@@ -1,5 +1,5 @@
 import { randomBytes, randomUUID } from "node:crypto";
-import { WRAP_FEE } from "@/lib/catalog";
+import { WRAP_FEE, getItem } from "@/lib/catalog";
 import { getDb, type OrderEventRow, type OrderItemRow, type OrderRow } from "@/lib/db";
 import { buildDestination } from "@/lib/delivery";
 import {
@@ -177,7 +177,7 @@ export async function createOrder(input: CreateOrderInput): Promise<Order> {
 
   const itemRows = db
     .prepare(
-      `SELECT id, name, price, points, emoji FROM items
+      `SELECT id, name, price, points, emoji, image FROM items
        WHERE active = 1 AND id IN (${input.basket.items.map(() => "?").join(",")})`,
     )
     .all(...input.basket.items.map((item) => item.id)) as {
@@ -186,6 +186,7 @@ export async function createOrder(input: CreateOrderInput): Promise<Order> {
     price: number;
     points: number;
     emoji: string;
+    image: string;
   }[];
 
   if (itemRows.length !== input.basket.items.length) {
@@ -213,6 +214,7 @@ export async function createOrder(input: CreateOrderInput): Promise<Order> {
       qty: inputItem.qty,
       points: row.points,
       emoji: row.emoji,
+      image: row.image,
     };
   });
 
@@ -280,8 +282,8 @@ export async function createOrder(input: CreateOrderInput): Promise<Order> {
   `);
 
   const insertLine = db.prepare(`
-    INSERT INTO order_items (order_id, item_id, name, price, qty, points, emoji)
-    VALUES (?, ?, ?, ?, ?, ?, ?)
+    INSERT INTO order_items (order_id, item_id, name, price, qty, points, emoji, image)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
   `);
 
   db.transaction(() => {
@@ -295,6 +297,7 @@ export async function createOrder(input: CreateOrderInput): Promise<Order> {
         line.qty,
         line.points,
         line.emoji,
+        line.image,
       );
     }
     insertEvent(orderId, "ORDER_PLACED", "Order placed", "system", createdAt);
@@ -474,6 +477,7 @@ function mapOrder(row: OrderRow, demoDeliveryCode: string | null): Order {
       qty: item.qty,
       points: item.points,
       emoji: item.emoji,
+      image: item.image || getItem(item.item_id)?.image || "",
     })),
     events: events.map((event) => ({
       status: event.status,

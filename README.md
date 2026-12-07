@@ -3,7 +3,9 @@
 A working full-stack demo of a Kampala gift-basket storefront:
 
 - Browse curated baskets or build your own from a shelf of Uganda-made treats.
+- Photo-rich catalog and curated baskets, with locally hosted Pexels imagery.
 - Basket capacity meter, handwritten gift note, gift wrap.
+- A seasonal Christmas hamper and a light festive theme across the storefront.
 - Live delivery quote from the SafeBoda API at checkout.
 - Orders dispatched to SafeBoda with optional delivery-code confirmation.
 - Tracking page with status timeline, rider details and live updates.
@@ -42,6 +44,21 @@ To see a complete order quickly:
 
 Orders are stored in `data/sanyu-gifts.db`. To reset, stop the server, delete
 that file, and start it again.
+
+---
+
+## Imagery & seasonal content
+
+Product, basket and curated-basket photos live in `public/images/` and are served
+through `next/image`. The photography is sourced from
+[Pexels](https://www.pexels.com/license/) and is free to use under the Pexels
+license. Replace any file with your own product photography using the same path
+to keep the catalog intact.
+
+The Christmas hamper and its order-by date are defined in `CURATED_BASKETS` in
+[`src/lib/catalog.ts`](src/lib/catalog.ts). The `seasonal: true` flag drives the
+festive homepage feature and the Christmas quick-start chip in the builder;
+remove or update that entry when the season changes.
 
 ---
 

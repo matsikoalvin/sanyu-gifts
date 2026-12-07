@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Camera, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUpRight, Camera, Mail, MapPin, Phone, Snowflake } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { OFFICE } from "@/lib/catalog";
 
@@ -13,6 +13,10 @@ export function SiteFooter() {
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-cream/65">
               Thoughtful gift baskets filled with things made in Uganda — woven,
               poured, roasted and beaded by people who care.
+            </p>
+            <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-gold/25 bg-gold/10 px-3 py-1.5 text-[0.64rem] font-bold uppercase tracking-[0.12em] text-gold-soft">
+              <Snowflake className="size-3.5" />
+              Christmas orders close 18 Dec
             </p>
             <div className="mt-6 flex gap-2">
               <a
